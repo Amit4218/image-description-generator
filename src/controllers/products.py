@@ -4,6 +4,7 @@ from fastapi import HTTPException, status
 
 from src.config.db import get_collection
 from src.schemas.products_info import ProductInfo, EditProductInfo
+from src.services.aws_s3 import AwsS3Uploader
 
 
 
@@ -25,6 +26,8 @@ async def save_product_info(obj: ProductInfo):
 
 async def edit_product_info(id: str, new_obj: EditProductInfo):
     prod_coll = get_collection()
+    
+    del new_obj.id
 
     updated_product = await prod_coll.find_one_and_update(
         {"_id": ObjectId(id)},
@@ -50,3 +53,10 @@ async def delete_product_info(id: str):
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Product not found"
         )
+        
+    images = result.raw_result.get("image_urls")
+    
+    if images is None:
+        raise Exception("Error extracting image_urls for delete")
+
+    await AwsS3Uploader().delete_image_from_bucket(images)

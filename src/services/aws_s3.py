@@ -26,3 +26,16 @@ class AwsS3Uploader:
                 image_urls.append(f"https://{settings.AWS_BUCKET_NAME}.s3.amazonaws.com/{image.filename}")
                 
         return image_urls
+    
+    async def delete_image_from_bucket(self, images: list[str]) -> None:
+        
+        for image in images:
+            
+            file_name = image.split("/")[-1]
+            
+            await run_in_threadpool(
+                self.s3_client.delete_object(
+                Bucket=settings.AWS_BUCKET_NAME,    
+                Key=file_name,
+                )
+            )
