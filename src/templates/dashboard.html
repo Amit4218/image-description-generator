@@ -1,0 +1,140 @@
+{% extends "base.html" %} {% block title %}Dashboard - Image Anlyzer{% endblock
+%} {% block content %} {% include "partials/analyze.html" %} {% include
+"partials/products.html" %}
+
+<div
+  id="edit-modal"
+  class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50"
+>
+  <div
+    class="bg-white rounded-2xl w-full max-w-xl max-h-[90vh] overflow-hidden shadow-xl flex flex-col"
+  >
+    <div
+      class="p-5 border-b border-gray-100 flex justify-between items-center bg-gray-50"
+    >
+      <h3 class="font-bold text-gray-800 text-lg">Modify Product Info</h3>
+      <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+    <form
+      id="edit-form"
+      onsubmit="submitProductEdit(event)"
+      class="p-6 overflow-y-auto space-y-4 flex-1"
+    >
+      <input type="hidden" id="edit-id" />
+
+      <div>
+        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1"
+          >Product Title</label
+        >
+        <input
+          type="text"
+          id="edit-name"
+          required
+          class="w-full p-2.5 border border-gray-300 rounded-xl outline-hidden"
+        />
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label
+            class="block text-xs font-semibold uppercase text-gray-500 mb-1"
+            >Type</label
+          >
+          <input
+            type="text"
+            id="edit-type"
+            required
+            class="w-full p-2.5 border border-gray-300 rounded-xl outline-hidden"
+          />
+        </div>
+        <div>
+          <label
+            class="block text-xs font-semibold uppercase text-gray-500 mb-1"
+            >Brands (Comma separated)</label
+          >
+          <input
+            type="text"
+            id="edit-brand"
+            required
+            class="w-full p-2.5 border border-gray-300 rounded-xl outline-hidden"
+          />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label
+            class="block text-xs font-semibold uppercase text-gray-500 mb-1"
+            >Market Price</label
+          >
+          <input
+            type="number"
+            step="0.01"
+            id="edit-price"
+            class="w-full p-2.5 border border-gray-300 rounded-xl outline-hidden"
+          />
+        </div>
+        <div>
+          <label
+            class="block text-xs font-semibold uppercase text-gray-500 mb-1"
+            >Currency Code</label
+          >
+          <input
+            type="text"
+            id="edit-currency"
+            placeholder="USD"
+            class="w-full p-2.5 border border-gray-300 rounded-xl outline-hidden"
+          />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold uppercase text-gray-500 mb-1"
+          >Detailed Description</label
+        >
+        <textarea
+          id="edit-description"
+          rows="5"
+          class="w-full p-2.5 border border-gray-300 rounded-xl outline-hidden"
+        ></textarea>
+      </div>
+      <div class="p-4 bg-gray-50 rounded-xl border border-gray-200">
+        <label class="block text-xs font-semibold uppercase text-gray-500 mb-2"
+          >Extra Specifications JSON</label
+        >
+        <textarea
+          id="edit-extra"
+          rows="15"
+          class="w-full font-mono text-xs p-2.5 border border-gray-300 rounded-lg outline-hidden bg-white"
+        ></textarea>
+      </div>
+
+      <div id="hidden-image-urls"></div>
+
+      <div class="pt-4 border-t border-gray-100 flex justify-between gap-3">
+        <button
+          type="button"
+          onclick="deleteProduct()"
+          class="px-4 py-2.5 bg-red-50 hover:bg-red-100 text-red-600 text-sm font-medium rounded-xl transition flex items-center gap-1"
+        >
+          <i class="fa-solid fa-trash-can"></i> Delete
+        </button>
+        <div class="flex gap-2">
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="px-4 py-2.5 border border-gray-200 text-sm font-medium rounded-xl hover:bg-gray-50 transition"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl transition"
+          >
+            Save Changes
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %} {% block scripts %} {% endblock %}

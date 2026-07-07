@@ -1,0 +1,25 @@
+<section id="view-products" class="flex-1 p-8 overflow-y-auto hidden">
+  <div
+    class="bg-white border border-gray-200 rounded-2xl shadow-xs overflow-hidden"
+  >
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr
+          class="bg-gray-50 text-xs font-semibold text-gray-500 uppercase border-b border-gray-200"
+        >
+          <th class="px-6 py-4">Product Details</th>
+          <th class="px-6 py-4">Type / Brand</th>
+          <th class="px-6 py-4">Estimated Price</th>
+          <th class="px-6 py-4 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody
+        id="products-table-body"
+        class="divide-y divide-gray-100 text-sm"
+      ></tbody>
+    </table>
+    <div id="table-empty-state" class="hidden text-center py-16 text-gray-400">
+      No products found.
+    </div>
+  </div>
+</section>
