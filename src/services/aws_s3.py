@@ -18,13 +18,16 @@ class AwsS3Uploader:
 
         for image in images:
             
-                await run_in_threadpool(
+            file_name = f"{uuid.uuid4()}-{image.filename}"
+            
+            await run_in_threadpool(
                     self.s3_client.upload_fileobj,
                     image.file,
                     settings.AWS_BUCKET_NAME,
-                    f"{uuid.uuid4()}-{image.filename}",
+                    file_name
                 )
-                image_urls.append(f"https://{settings.AWS_BUCKET_NAME}.s3.amazonaws.com/{image.filename}")
+            
+            image_urls.append(f"https://{settings.AWS_BUCKET_NAME}.s3.amazonaws.com/{file_name}")
                 
         return image_urls
     
