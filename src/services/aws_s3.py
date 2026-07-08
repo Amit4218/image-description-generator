@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 from fastapi import UploadFile
 from fastapi.concurrency import run_in_threadpool
 import boto3
+import uuid
 
 from src.config.settings import settings
 
@@ -21,7 +22,7 @@ class AwsS3Uploader:
                     self.s3_client.upload_fileobj,
                     image.file,
                     settings.AWS_BUCKET_NAME,
-                    image.filename,
+                    f"{uuid.uuid4()}-{image.filename}",
                 )
                 image_urls.append(f"https://{settings.AWS_BUCKET_NAME}.s3.amazonaws.com/{image.filename}")
                 
